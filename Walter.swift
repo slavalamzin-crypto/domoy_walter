@@ -44,7 +44,7 @@ import EventKit
     }
     func save(_ item: EKReminder) -> Bool {
         do { try store.save(item, commit: true); refresh(); return true }
-        catch { store.rollback(); problem = error.localizedDescription; refresh(); return false }
+        catch { store.reset(); problem = error.localizedDescription; refresh(); return false }
     }
 }
 
